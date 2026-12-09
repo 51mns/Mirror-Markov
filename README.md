@@ -1,44 +1,40 @@
-# Mirror Markov §6.1: a Lean-checked counterexample to the printed formula
+# Mirror Markov §§6.1–6.3: complete Lean reconstruction
 
-An explicit counterexample to the red-branch formula as printed in
-[Bittmann et al., arXiv:2602.14802v1, §6.1](https://arxiv.org/html/2602.14802v1#S6).
-Research and direction: **なしみるく**. AI-assisted reconstruction and formalization.
-Not peer reviewed. This release does not claim to disprove the authors' intended
-corrected statement.
+Research and direction: なしみるく. AI-assisted reconstruction. Not peer reviewed.
+Source: [Bittmann et al., arXiv:2602.14802v1](https://arxiv.org/html/2602.14802v1).
 
-## What is checked
+The end-to-end entry point is `MirrorMarkovFull.lean`.
 
-- **Main result.** Four exact polynomial mutations in the finite path
-  L⁺, R⁻, L⁻, L⁻ are checked coefficientwise. The genuine red-branch triples
-  with classical labels (5,13,194) and (5,194,2897) yield incompatible equations
-  for a single value of a₅(2) using the printed sign.
-  See [the research note](RESEARCH-NOTE.md) and
-  [the Lean certificate](Counterexample61.lean).
-- **Sign repair on these rows.** With the actual negative mutation sign, both
-  rows agree coefficientwise with q(2+3q). This is not an all-branch proof.
-- **Supporting work.** [SquaredHalfPlane.lean](SquaredHalfPlane.lean) checks
-  the squared recurrence's zero-free right half-plane for every finite path
-  and a conditional transfer to nonzero roots of a mirror lift.
-  [Supporting.lean](Supporting.lean) checks the norm exchange identity and
-  injectivity of a Farey-label fingerprint under the proposed formula.
-  These are **not** full Lean formalizations of §§6.2–6.3. The original paper's
-  Theorem 4.4 is not re-proved here, and no result about classical Markov
-  uniqueness is claimed.
+| Result | Lean declaration | Scope |
+| --- | --- | --- |
+| §6.1 as printed | `MirrorMarkov.printed_sign_counterexample` | Two genuine red-branch rows contradict one another at q=2. |
+| Corrected §6.1 | `Mirror61.corrected_61_of_actual_fixed_branch` | On a genuine branch retaining a fixed entry whose value at q=1 is at least 5, the actual mutation sign (blue +, red −) yields one integer polynomial, nonnegative coefficients, the correct value at 1, and the same normalization at every index. The printed auxiliary indexing convention is not used. |
+| §6.2 | `MirrorMarkov.Conjecture62.original_conjecture_6_2` | Strict positivity for every coefficient from 0 through the degree of each entry, including both initial vertices and all finite correctly mutated paths. |
+| §6.3 | `MirrorMarkov.Conjecture63.original_conjecture_6_3` | Two triples in the fixed tree sharing a maximum-degree polynomial are equal; includes both initial vertices. |
+
+The exact relation `Mutation.Realizes` records the integer-polynomial
+mutation equations from Definitions 4.1–4.2. Degree and norm
+correspondence are derived within Lean, not postulated as axioms.
+Existence of an integer-polynomial lift at every path (paper Theorem 4.4)
+is a separate source theorem and is not re-proved. For §6.1, the
+certificate assumes an actual sequence of exact polynomial mutations on
+the specified fixed branch, and establishes the conclusion for every
+index without any finite enumeration cutoff.
+
+This is a December 2026 reconstruction, not the original November source.
+No claim is made about classical Markov uniqueness.
 
 ## Reproduce
 
-Use Lean 4.19.0. The main certificate only uses Lean core.
-The two supporting files use the mathlib revision pinned in `lakefile.toml`.
+Lean 4.19.0, mathlib pinned at `c44e0c8ee63ca166450922a373c7409c5d26b00b`.
+With elan and Lake available, in the source directory run:
 
 ```sh
-lean --trust=0 Counterexample61.lean
 lake update
 lake exe cache get
-lake env lean --trust=0 SquaredHalfPlane.lean
-lake env lean --trust=0 Supporting.lean
+lake env sh ./replay.sh
 ```
 
-[Verification log](verification.txt) · [File checksums](SHA256SUMS) ·
-[日本語](README.ja.md). The recorded verification used an already built pinned
-mathlib checkout. This release reconstructs the checks independently; it
-does not reproduce the unrecovered original source files byte for byte.
+The script compiles all local modules into a temporary directory and runs the
+end-to-end entry point at trust level zero. The dependency cache is not a
+cache of any local proof files. `VERIFICATION.txt` records the saved run.

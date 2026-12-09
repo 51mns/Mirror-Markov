@@ -1,0 +1,101 @@
+c44e0c8ee63ca166450922a373c7409c5d26b00b
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+
+Checking Counterexample61.lean
+'MirrorMarkov.corrected_two_polynomial_identities' does not depend on any axioms
+'MirrorMarkov.mutation_path' does not depend on any axioms
+'MirrorMarkov.printed_sign_counterexample' depends on axioms: [propext, Quot.sound]
+'MirrorMarkov.no_common_ratio' does not depend on any axioms
+'MirrorMarkov.corrected_sign_matches_two_rows' does not depend on any axioms
+
+Checking SquaredHalfPlane.lean
+'MirrorMarkov.HalfPlane.all_paths_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MirrorMarkov.HalfPlane.invariant_norm_numerator_nonvanishing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MirrorMarkov.HalfPlane.nonzero_roots_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MirrorMarkov.HalfPlane.squared_center_nonvanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking MirrorCommonEndpoints.lean
+'MirrorMarkov.Mutation.mutation_preserves_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MirrorMarkov.Mutation.mutation_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MirrorMarkov.Mutation.mutation_positive_at_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking MirrorCommonTree.lean
+'MirrorMarkov.Mutation.all_realizations_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking MirrorCommonNorm.lean
+'MirrorMarkov.Mutation.mutation_norm_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Mirror62Bridge.lean
+'MirrorMarkov.LaurentBridge.eval_complex_norm_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking MirrorCommonCorrespondence.lean
+'MirrorMarkov.Mutation.all_realizations_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MirrorMarkov.Mutation.actual_center_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Mirror62Positive.lean
+'MirrorMarkov.Hurwitz.coeff_nonneg_of_nonzero_roots_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MirrorMarkov.Hurwitz.coeff_pos_of_nonzero_roots_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Mirror62Main.lean
+'MirrorMarkov.Conjecture62.corrected_coeff_nonneg_of_laurent_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MirrorMarkov.Conjecture62.occurs_norm_numerator_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MirrorMarkov.Conjecture62.original_conjecture_6_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MirrorMarkov.Conjecture62.mirror_center_roots_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MirrorMarkov.Conjecture62.corrected_coeff_nonneg_of_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Mirror63.lean
+'MirrorMarkov.Conjecture63.label_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MirrorMarkov.Conjecture63.all_paths_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MirrorMarkov.Conjecture63.squared_center_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MirrorMarkov.Conjecture63.subst_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MirrorMarkov.Conjecture63.mirror_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Mirror63Closure.lean
+'MirrorMarkov.Conjecture63.normalize_injective' depends on axioms: [propext]
+'MirrorMarkov.Conjecture63.paper_center_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MirrorMarkov.Conjecture63.realizes_functional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MirrorMarkov.Conjecture63.uniqueness_of_norm_correspondence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MirrorMarkov.Conjecture63.original_conjecture_6_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking MirrorCommonStride.lean
+'MirrorMarkov.Mutation.left_stride' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MirrorMarkov.Mutation.right_stride' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Mirror61.lean
+'Mirror61.laurent_weight_divisibility' depends on axioms: [propext, Quot.sound]
+'Mirror61.integral_polynomial_of_cleared_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror61.corrected_norm_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror61.normTree_invariants' depends on axioms: [propext, Quot.sound]
+'Mirror61.clear_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Try this: ring_nf
+'Mirror61.three_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror61.corrected_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror61.corrected_specialization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror61.corrected_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.Mirror61.0.Mirror61.branch_certificate_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror61.numerator_factors' depends on axioms: [propext, Quot.sound]
+'Mirror61.norm_of_weight' depends on axioms: [propext, Quot.sound]
+'Mirror61.corrected_all_indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking MirrorCommonFixedBranch.lean
+'MirrorMarkov.Mutation.actual_fixed_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Mirror61Positive.lean
+'Mirror61.corrected_conjecture_6_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Mirror61Final.lean
+'Mirror61.corrected_61_of_actual_fixed_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Auditing final theorem dependencies
+'MirrorMarkov.printed_sign_counterexample' depends on axioms: [propext, Quot.sound]
+'Mirror61.corrected_61_of_actual_fixed_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MirrorMarkov.Conjecture62.original_conjecture_6_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MirrorMarkov.Conjecture63.original_conjecture_6_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PASS: source-only replay of all local modules
+
+Post-replay normalization: removed one trailing space from Mirror61.lean; independently rechecked that module at trust 0 (exit 0).

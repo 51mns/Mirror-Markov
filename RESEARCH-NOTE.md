@@ -1,27 +1,58 @@
-# Research note: the two red-branch rows in §6.1
+# Proof guide
 
-Use the initial triple (1, 1+q, 1+2q+2q²). Following definitions 4.1–4.2 of
-[arXiv:2602.14802v1](https://arxiv.org/html/2602.14802v1#S4.SS1), take a positive
-left mutation, a negative right mutation, then two negative left mutations.
-The last two steps leave the entry m = 1+2q+2q² fixed. At q=1 the first two
-red-branch triples have labels (5,13,194) and (5,194,2897).
+**Source and conventions.** [Bittmann et al., v1](https://arxiv.org/html/2602.14802v1),
+Definitions 4.1–4.2, Theorem 4.4 and §6. Paths store the newest mutation first.
+The normalized mirror tree starts at (1,1,1), then (1,1,1+q), then
+(1,1+q,1+2q+2q²). BranchStart for the corrected claim requires genuine
+consecutive triples with the fixed entry retained; it is not based on inserting
+a repeated fixed entry under the printed indexing convention.
 
-For the sign **as printed** in [§6.1](https://arxiv.org/html/2602.14802v1#S6),
-substitution at q=2 and clearing denominators gives:
+## Shared bridge
 
-| Classical triple | Required equation |
-| --- | --- |
-| (5,13,194) | 693,588 a₅(2) = 175,515,648 |
-| (5,194,2897) | 1,878,175,992 a₅(2) = 475,551,670,272 |
+For a mirror polynomial f, its norm is f(q) f(q⁻¹). The exact, denominator-cleared
+mutation gives the product relation for the old and new norms. Using the squared
+Markov equation and cancellation in the Laurent ring, that relation gives
+the polynomial Vieta recurrence in x=q+q⁻¹. The common modules derive this
+correspondence inductively from the exact mirror steps, including the base case.
+The extreme coefficients remain strictly positive, and the new center has
+strictly greater degree. This also excludes zero as a mirror root.
 
-The two cross-products are unequal. Thus no single value, even a rational
-one, works on both rows. The example uses genuine triples, independently
-of the printed initial indexing convention. With the negative sign of the
-actual mutation, these two rows instead fit a₅(q) = q(2+3q).
-This observation does not establish that repair on every branch.
+## §6.1, original and sign-corrected
 
-Lean checks the coefficient lists and all four mutation identities
-(`mutation_path`), the two substituted equations (`printed_rows`),
-the contradiction (`printed_sign_counterexample`, `no_common_ratio`),
-and the repaired two polynomial identities
-(`corrected_two_polynomial_identities`).
+The printed red sign produces incompatible equations from two genuine rows on
+the branch fixing 5. The Lean certificate checks both mutation membership and
+the numerical contradiction. For the repaired sign, the numerator obeys an
+exchange identity, so the normalized value is unchanged along any fixed branch.
+Pairwise Bézout relations and reduction modulo 1+q+q² give divisibility
+in the Laurent ring. After a sufficient shift, the quotient lies in ordinary
+integer polynomials, because the polynomial divisor has a nonzero constant
+term. The corrected invariant norm has no zeros in the closed right half-plane
+after transfer to the x-variable. The factorization argument for §6.2 gives
+nonnegative coefficients of the corrected invariant, allowing a monomial factor
+at zero. Evaluating at 1 recovers the fixed Markov value.
+
+## §6.2
+
+An affine shift of the squared recurrence gives a strict norm-growth
+inequality in the closed right half-plane of x. Explicit squared-modulus
+inequalities supply the base; the triangle inequality propagates the bound
+along either branch. Since Re(q+q⁻¹) has the same sign as Re(q) for q≠0,
+all roots of the mirror polynomial are in the open left half-plane.
+Factoring a real polynomial into linear and conjugate-pair quadratic factors,
+and using the positive value at 1, proves strict positivity of every
+coefficient through its degree.
+
+## §6.3
+
+Associate each squared center with its Stern–Brocot label a/b. The top term in
+the Vieta mutation gives degree a+b−1 and leading coefficient 2^(b−a)3^(a−1),
+with a separate calculation on the constant endpoint. Prime factorization
+recovers the label from the coefficient; the label recovers the path.
+The exact Laurent norm correspondence and the nonzero constant coefficient
+transfer maximum-degree identification from the mirror polynomials to the
+squared ones. The initial vertices have distinct maximum degrees and are
+handled explicitly.
+
+The checked endpoints and their standard axiom dependencies are listed in
+`MirrorMarkovFull.lean` and `VERIFICATION.txt`. This does not re-prove the
+separate polynomial-existence theorem (4.4) of the source.
