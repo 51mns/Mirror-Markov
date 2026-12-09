@@ -1,0 +1,24 @@
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+
+lean --trust=0 Counterexample61.lean
+'MirrorMarkov.corrected_two_polynomial_identities' does not depend on any axioms
+'MirrorMarkov.mutation_path' does not depend on any axioms
+'MirrorMarkov.printed_sign_counterexample' depends on axioms: [propext, Quot.sound]
+'MirrorMarkov.no_common_ratio' does not depend on any axioms
+'MirrorMarkov.corrected_sign_matches_two_rows' does not depend on any axioms
+exit 0
+
+lean --trust=0 SquaredHalfPlane.lean
+'MirrorMarkov.HalfPlane.all_paths_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MirrorMarkov.HalfPlane.invariant_norm_numerator_nonvanishing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MirrorMarkov.HalfPlane.nonzero_roots_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MirrorMarkov.HalfPlane.squared_center_nonvanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+
+lean --trust=0 Supporting.lean
+'MirrorMarkov.fixed_branch_cross_identity' depends on axioms: [propext, Quot.sound]
+'MirrorMarkov.farey_fingerprint_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
