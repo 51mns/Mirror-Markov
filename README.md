@@ -1,4 +1,10 @@
-# Mirror Markov §§6.1–6.3: complete Lean reconstruction
+# Mirror Markov
+
+**Lean 4 reconstruction of §§6.1–6.3**
+
+Lean verified · Formal proof release · [Release v0.2.0](https://github.com/51mns/Mirror-Markov/releases/tag/v0.2.0) · [日本語](README.ja.md)
+
+## Mathematical statement
 
 Research and direction: なしみるく. AI-assisted reconstruction. Not peer reviewed.
 Source: [Bittmann et al., arXiv:2602.14802v1](https://arxiv.org/html/2602.14802v1).
@@ -38,3 +44,7 @@ lake env sh ./replay.sh
 The script compiles all local modules into a temporary directory and runs the
 end-to-end entry point at trust level zero. The dependency cache is not a
 cache of any local proof files. `VERIFICATION.txt` records the saved run.
+
+## Citation and research portfolio
+
+[Citation metadata](CITATION.cff) · [AIMath Research](https://github.com/51mns/AIMath-Research) · [Local TP2](https://github.com/51mns/Local-TP2)

@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: 'Please cite the versioned release of this software and research note.'
+title: 'Mirror Markov: Lean 4 reconstruction of §§6.1–6.3'
+authors:
+  - name: 'AIMath Project'
+version: '0.2.0'
+repository-code: 'https://github.com/51mns/Mirror-Markov'
+url: 'https://github.com/51mns/Mirror-Markov/releases/tag/v0.2.0'
