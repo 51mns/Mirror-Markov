@@ -1,8 +1,8 @@
 # Mirror Markov
 
-**予想6.1〜6.3の Lean 4 再構成**
+**Mirror Markov 多項式の安定性と一意性**
 
-Lean で検証済み · 形式証明の公開版 · [公開版 v0.2.0](https://github.com/51mns/Mirror-Markov/releases/tag/v0.2.0) · [English](README.md)
+未査読 · Lean 4 · [公開版 v0.2.0](https://github.com/51mns/Mirror-Markov/releases/tag/v0.2.0) · [English](README.md)
 
 ## 英文プレプリント
 
@@ -12,8 +12,7 @@ Lean で検証済み · 形式証明の公開版 · [公開版 v0.2.0](https://g
 
 ## 定理の範囲
 
-研究・方針：なしみるく。AI支援で形式化。査読前。
-[原論文 v1, §6](https://arxiv.org/html/2602.14802v1#S6) を対象に、当時の証明資料から再構成しました。
+[原論文の初版、第6節](https://arxiv.org/html/2602.14802v1#S6) にある予想6.1〜6.3を扱います。
 
 - **原文6.1**：固定値5の赤い枝で、印刷された符号の式を両立させられない反例。
 - **修正版6.1**：実際の変異符号（青＋、赤−）を使い、固定値が5以上の枝上のすべての正規化式を、

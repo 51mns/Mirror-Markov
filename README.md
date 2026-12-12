@@ -1,8 +1,8 @@
 # Mirror Markov
 
-**Lean 4 reconstruction of §§6.1–6.3**
+**Stability and uniqueness for mirror Markov polynomials**
 
-Lean verified · Formal proof release · [Release v0.2.0](https://github.com/51mns/Mirror-Markov/releases/tag/v0.2.0) · [日本語](README.ja.md)
+Not peer reviewed · Lean 4 · [Release v0.2.0](https://github.com/51mns/Mirror-Markov/releases/tag/v0.2.0) · [日本語](README.ja.md)
 
 ## English preprint
 
@@ -12,8 +12,7 @@ The note derives stability and coefficient positivity, recovers a vertex from it
 
 ## Mathematical statement
 
-Research and direction: なしみるく. AI-assisted reconstruction. Not peer reviewed.
-Source: [Bittmann et al., arXiv:2602.14802v1](https://arxiv.org/html/2602.14802v1).
+The statements below refer to §§6.1–6.3 of [Bittmann et al., version 1](https://arxiv.org/html/2602.14802v1).
 
 The end-to-end entry point is `MirrorMarkovFull.lean`.
 
@@ -51,6 +50,6 @@ The script compiles all local modules into a temporary directory and runs the
 end-to-end entry point at trust level zero. The dependency cache is not a
 cache of any local proof files. `VERIFICATION.txt` records the saved run.
 
-## Citation and research portfolio
+## Citation and related results
 
 [Citation metadata](CITATION.cff) · [AIMath Research](https://github.com/51mns/AIMath-Research) · [Local TP2](https://github.com/51mns/Local-TP2)
