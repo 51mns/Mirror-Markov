@@ -4,6 +4,12 @@
 
 Lean で検証済み · 形式証明の公開版 · [公開版 v0.2.0](https://github.com/51mns/Mirror-Markov/releases/tag/v0.2.0) · [English](README.md)
 
+## 英文プレプリント
+
+[PDF](paper/mirror.pdf) · [TeX原稿](paper/mirror.tex) · [反例の検算と再現手順](paper/README.md)
+
+根の安定性と係数正性、最大次数多項式による一意性、原論文v1の固定枝に関する符号の修正を扱います。赤い枝の反例を整数多項式で再現できます。
+
 ## 定理の範囲
 
 研究・方針：なしみるく。AI支援で形式化。査読前。

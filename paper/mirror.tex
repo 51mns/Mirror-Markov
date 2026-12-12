@@ -1,0 +1,241 @@
+% AIMath Project. Research direction and oversight: なしみるく.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,booktabs}
+\usepackage{microtype,enumitem,xcolor,fancyhdr}
+\usepackage[margin=28mm,headheight=15pt,headsep=17pt,footskip=24pt]{geometry}
+\definecolor{ink}{HTML}{16324B}
+\definecolor{sea}{HTML}{006460}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,pdfauthor={AIMath Project}]{hyperref}
+\usepackage{bookmark}
+\urlstyle{same}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.15em}
+\setlist{topsep=.4em,itemsep=.25em,leftmargin=1.6em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\newcommand{\shorttitle}{Mirror Markov polynomials}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}\shorttitle}
+\fancyhead[R]{\small\sffamily\color{ink}AIMath Project}
+\fancyfoot[L]{\footnotesize\sffamily\color{sea}PREPRINT \quad 12 DECEMBER 2026}
+\fancyfoot[R]{\sffamily\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newcommand{\heading}[2]{\hypersetup{pdftitle={#1}}\thispagestyle{plain}
+\noindent{\color{sea}\small\sffamily\bfseries AIMATH PROJECT\hfill PREPRINT \quad 12 DECEMBER 2026}\par
+\vspace{3pt}\hrule\vspace{18pt}
+{\noindent\color{ink}\fontsize{21}{25}\selectfont\bfseries\raggedright #2\par}
+\vspace{10pt}\noindent{\large AIMath Project}\par\vspace{11pt}}
+\newenvironment{summary}{\begingroup\small\noindent\textbf{Abstract.} }{\par\endgroup\vspace{3pt}}
+\newcommand{\keywords}[1]{\par\noindent{\small\textit{Keywords.} #1}\par\medskip}
+\newcommand{\name}[1]{\textnormal{\textsf{#1}}}
+\widowpenalty=9000\clubpenalty=9000
+\begin{document}
+
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\lc}{\operatorname{lc}}
+\heading{Stability and uniqueness for mirror Markov polynomials}{Stability and uniqueness for\\ mirror Markov polynomials}
+\begin{summary}
+We study the mirror deformation of Bittmann, Jouteur, Kantarc{\i} O\u{g}uz, Molander and Y{\i}ld{\i}r{\i}m. A shifted Vieta recurrence places every zero of every entry in the open left half-plane. In particular all coefficients through the degree are positive. The two prime exponents of a leading coefficient recover the position of a triple from its largest-degree entry. These results prove Conjectures 6.2 and 6.3 of the first version of their paper. On a branch retaining the entry of classical value five, two rows already contradict the sign in Conjecture 6.1. We give a corrected identity for consecutive triples on every genuine fixed branch with fixed value at least five and prove integrality and nonnegativity of its common normalizer.
+\end{summary}
+\keywords{Mirror Markov polynomials, Hurwitz stability, Vieta involution, Stern--Brocot tree}
+
+\section{Polynomial lifts and a single recurrence}
+The mirror tree in \cite{B} assigns polynomials to vertices of the classical Markov tree. Specializing at $q=1$ recovers the classical entries. A difficulty with a direct analysis of the coefficients is division by a reversed polynomial at each step. Multiplication by the reciprocal transform turns this rule into a three-term polynomial mutation, and a subsequent affine change makes one term strictly dominant throughout an entire half-plane.
+
+We use Definitions 4.1--4.2 and the polynomial existence theorem (Theorem 4.4) of \cite{B}. Everything below holds for any integer-polynomial realizations of the specified mutations. Our only use of the existence theorem is to supply such realizations along the whole tree. We use the version of the conjectures in \cite[§6]{B}. See also \cite[§12.1]{F} for examples in a two-parameter setting.
+
+For nonzero $p\in\Z[q]$ put
+\[
+ d_p=\deg p,\qquad p^*=p(q^{-1}),\qquad
+ \widetilde p=q^{d_p}p^*,\qquad \Nm(p)=pp^*,\qquad x=q+q^{-1}.
+\]
+The first two triples are $(1,1,1)$ and $(1,1,1+q)$. The branching root is
+\[
+ (1,1+q,1+2q+2q^2)
+\]
+with incoming blue sign $+1$. At $(A,B,C)$ retain $m=A$ or $m=B$, and let $b$ be the discarded one. Retention of $A$ preserves the incoming sign, and retention of $B$ reverses it. Write $s=1$ for the resulting blue step and $s=-1$ for red. The new triple is $(m,C,t)$ where
+\begin{equation}\label{mut}
+ t\,\widetilde b=q^{d_C}\big(q^s\Nm(m)+\Nm(C)\big).
+\end{equation}
+Thus the path determines the entire ordered triple, since division by a specified nonzero polynomial has at most one answer.
+
+\begin{lemma}\label{square}
+Every entry has positive constant and leading coefficients and is positive at $1$. The last degree at each branching vertex strictly exceeds the other two. At a step let $U=\Nm(m)$, $V=\Nm(b)$, $W=\Nm(C)$. These are polynomials in $x$ and satisfy
+\begin{equation}\label{cubic}
+ U^2+V^2+W^2+x(UV+UW+VW)=3(1+x)UVW .
+\end{equation}
+In particular the next norm is
+\begin{equation}\label{vieta}
+ T=3(1+x)UW-x(U+W)-V .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The initial assertions follow by inspection. Suppose $d_C>\max(d_b,d_m)$. The two extreme terms in $q^{d_C}\Nm(C)$ are positive at degrees $0$ and $2d_C$. The other summand in \eqref{mut} lies in that interval with positive endpoint coefficients, so cannot cancel either extreme. Hence $d_t=2d_C-d_b>d_C$, with both endpoints positive. Evaluation at $1$ proves the remaining sign assertion.
+
+The first norms are $1,1,x+2$ and the next one is $2x^2+6x+5$. Equation \eqref{cubic} holds in the initial triples by substitution. Multiplying \eqref{mut} by its reciprocal gives
+\[
+ \Nm(t)V=U^2+xUW+W^2.
+\]
+By \eqref{cubic} the right side equals $V$ times the other root of the quadratic in $V$. Cancelling $V$ gives \eqref{vieta}, which preserves the cubic and proves polynomiality in $x$ by induction. A polynomial in $x$ is determined by this Laurent substitution, since a term of highest degree $d$ contributes the same leading coefficient to $q^d$.
+\end{proof}
+
+\section{An invariant in the closed right half-plane}
+\begin{lemma}\label{dom}
+If $\Re x\ge0$, every norm entry $Y$ satisfies $Y\ne0$ and $3Y+x-2\ne0$.
+\end{lemma}
+\begin{proof}
+For this fixed $x$ define
+\[
+ F(Y)=3(x+1)Y-x,\qquad E=-x(x+2),\qquad H=2-x^2 .
+\]
+The key identity is
+\[
+ F(T)=F(U)F(W)-F(V)+E.
+\]
+At $(1,1,x+2)$ both smaller shifted moduli are at least $3$, and the last shifted modulus strictly exceeds each of them as well as $|x|,|E|,|H|$. Indeed with $a=\Re x\ge0$, $b=\Im x$, $r=a^2+b^2$,
+\begin{align*}
+ |F(1)|^2&=4r+12a+9,\\
+ |F(x+2)|^2&=9r^2+48ar+100a^2+28b^2+96a+36,\\
+ |E|^2&=r^2+4ar+4r,\qquad |H|^2=r^2-4a^2+4b^2+4.
+\end{align*}
+These inequalities propagate for either choice of retained entry, since
+\[
+ |F(T)|\ge 3|F(W)|-|F(V)|-|E|>|F(W)|.
+\]
+Here one starts with the step from $(1,1,x+2)$ to the branching root. Now $F(0)=-x$ and $F((2-x)/3)=H$, so neither forbidden value occurs as a new last entry. For the initial $1$ the same conclusion follows from $1+x\ne0$.
+\end{proof}
+
+\begin{theorem}[Stability and Conjecture 6.2]\label{stability}
+Every zero of each mirror entry $p$ has strictly negative real part. Its coefficient of $q^j$ is positive for every $0\le j\le d_p$.
+\end{theorem}
+\begin{proof}
+Zero is excluded by Lemma \ref{square}. For $q\ne0$ with $\Re q\ge0$,
+\[
+ \Re(q+q^{-1})=(1+|q|^{-2})\Re q\ge0.
+\]
+A zero would give $\Nm(p)=0$, contrary to Lemma \ref{dom}. Over $\R$ each real root gives a factor $q+c$ with $c>0$. A nonreal pair $z,\bar z$ gives $q^2-2(\Re z)q+|z|^2$ with three positive coefficients. Products of such factors have no gaps and the leading scalar is positive.
+\end{proof}
+The shift thus treats all branches at once. It also controls the extra factor $3Y+x-2$ needed in Section \ref{branch}.
+
+\section{Recovering a vertex from an entry}
+Orient the interval of the two smaller entries at the branching root by assigning labels $(0,1)$ and $(1,0)$ to $1$ and $1+q$. For an oriented pair of labels $u,v$, the center receives $u+v$. The two new intervals are $(u,u+v)$ and $(u+v,v)$, each retaining its corresponding endpoint. This ordering is used only for the labels. The mutation rule continues to use the actual ordered triple.
+
+\begin{lemma}\label{finger}
+For a label $(i,j)$, the corresponding norm $Y$ has
+\[
+ \deg_xY=2i+j-1,\qquad
+ \lc_xY=\begin{cases}
+ 1&i=0,\\
+ 2^{j}3^{i-1}&i>0.
+ \end{cases}
+\]
+Moreover $\deg_x\Nm(p)=d_p$.
+\end{lemma}
+\begin{proof}
+The last identity follows from the highest Laurent power and $p(0)\ne0$. The initial claims follow from the three explicit norms in Lemma \ref{square}. If the retained norm $U$ has positive degree, only $3xUW$ in \eqref{vieta} contributes at degree $\deg U+\deg W+1$. Its leading coefficient is $3\lc(U)\lc(W)$, as required for addition of labels. If $U=1$ the two leading contributions combine to $2xW$, multiplying the coefficient by $2$ and increasing the degree by one. This is the addition of $(0,1)$, the only label with first coordinate zero.
+\end{proof}
+
+\begin{theorem}[Conjecture 6.3]
+Two vertices of the given tree sharing a maximum-degree polynomial have the same triple.
+\end{theorem}
+\begin{proof}
+At a branching vertex the unique maximum is its center. Both label coordinates are positive, so the exponents of $3$ and $2$ in the leading coefficient of its norm recover $i-1$ and $j$. The center labels never repeat. Indeed, for a target $i u+j v$ in the current endpoint basis, equality $i=j$ gives the center for a primitive target. If $i>j$ its next coordinates are $(i-j,j)$ in the left interval, and if $i<j$ they are $(i,j-i)$ in the right. The choice is forced, the sum decreases, and primitivity follows from the unimodular endpoint basis. Thus the center polynomial determines the path. The two earlier vertices have distinct maximum degrees zero and one, both below all branching centers.
+\end{proof}
+The argument uses the entire polynomial. Evaluation at $1$ loses the leading-coefficient information, so classical Markov uniqueness remains outside the conclusion.
+
+\section{The sign on a fixed branch}\label{branch}
+Retain a fixed polynomial $m$ with $m(1)\ge5$. Index the branch by actual consecutive triples $(m,p_n,p_{n+1})$, $n\ge0$, starting after the step that retained $m$. The auxiliary convention $p_0=m$ in \cite{B} is unnecessary. The subsequent mutation sign $s$ is constant. Put
+\[
+ M=\Nm(m),\quad P_n=\Nm(p_n),\quad D=1+q+q^2,\quad
+ u=q^s,\quad v=q^{-s},\quad W_n=M+uP_{n+1}+vP_n .
+\]
+The degree increment is $k=d_m+1$ by the label addition in Lemma \ref{finger}, including at the step that created $p_1$. With $h=q^k$, equation \eqref{mut} becomes
+\begin{equation}\label{fixed}
+ p_{n+2}p_n^*=h(uM+P_{n+1}).
+\end{equation}
+
+\subsection{Two incompatible rows for the printed sign}
+Use $m=1+2q+2q^2$. Retain $1$ at the branching root, then keep $m$ along the red branch. Denote four successive entries on this path by $r_1,\ldots,r_4$. In increasing coefficient order the first two are
+\[
+ r_1=(2,4,5,2),\qquad r_2=(6,24,47,55,40,18,4).
+\]
+Thus $(m,r_1,r_2)$ is the first triple under consideration. The next two entries are determined by \eqref{fixed}. At $1$ the four values are $13,194,2897,43261$. In each row put $a=r_i$, $b=r_{i+1}$, $c=r_{i+2}$. The sign in the printed Conjecture 6.1 is $+1$ on red. At $q=2$ the putative common value $z=a_5(2)$ must satisfy $L z=R$ where
+\[
+ L=Dab,\qquad R=q^{d_c+1}\big(M+q\Nm(b)+q^{-1}\Nm(a)\big).
+\]
+\begin{center}
+\begin{tabular}{crr}
+\toprule
+$i$ & $L(2)$ & $R(2)$\\ \midrule
+1 & $693\,588$ & $175\,515\,648$\\
+2 & $1\,878\,175\,992$ & $475\,551\,670\,272$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Cross multiplication gives unequal ratios even over $\Q$. Both rows use genuine consecutive triples and are independent of any artificial first term. With the actual mutation sign $-1$ the two ratios are both $16$.
+
+\subsection{A common polynomial with the mutation sign}
+\begin{theorem}[Corrected fixed-branch identity]\label{fixedthm}
+For $s=+1$ on blue and $s=-1$ on red there is a single $Z\in\Z_{\ge0}[q]$ with $Z(1)=m(1)$ and
+\begin{equation}\label{normal}
+ D Z\,p_np_{n+1}=q^{d_{p_{n+2}}+s}W_n\qquad(n\ge0).
+\end{equation}
+\end{theorem}
+\begin{proof}
+First work over $\Q(q)$. Using the norm exchange in Lemma \ref{square}, expansion gives
+\[
+ P_nW_{n+1}=(uM+P_{n+1})W_n .
+\]
+Substitute \eqref{fixed} and cancel $p_n^*$. Then $p_nW_{n+1}=h p_{n+2}W_n$, exactly invariance of the quotient in \eqref{normal} because the exponent increases by $k$.
+
+For integrality work in $R=\Z[q,q^{-1}]$. At every vertex the three norms generate the unit ideal. This is true initially and \eqref{vieta} preserves their ideal. Modulo the ideal generated by any two, the third has square zero by \eqref{cubic} and is a unit by the preceding observation. Thus every pair generates $R$. Also all norms are congruent to $1$ modulo $D$, since $x\equiv-1$ and \eqref{vieta} sends a triple of ones to another such triple. It follows that $p_1,p_2,D$ are pairwise comaximal. Indeed each $p_i$ divides $P_i$ in $R$.
+
+It suffices to check the row $n=1$, which has both a predecessor and a successor. Since $1+u+v=q^{-1}D$, the congruences give $D\mid W_1$. Equation \eqref{fixed} at $0$ and its reciprocal at $1$ give
+\[
+ W_1=p_2(vh^{-1}p_0^*+u p_2^*)
+     =p_1(uhp_3^*+v p_1^*).
+\]
+Consequently $Dp_1p_2$ divides $W_1$ in $R$. The right side of \eqref{normal} has no negative exponent since $d_{p_3}-d_{p_2}=k\ge3$ and $d_{p_2}>d_m$. The multiplier $Dp_1p_2$ has nonzero constant term, so the least exponent of the Laurent quotient $Z$ is nonnegative.
+
+Finally expand $W_nW_n^*$ and use \eqref{cubic} to obtain
+\[
+ W_nW_n^*=(1+x)(3M+x-2)P_nP_{n+1},\qquad
+ (1+x)\Nm(Z)=3M+x-2 .
+\]
+The second identity follows by multiplying \eqref{normal} by its reciprocal and cancelling. At $q=1$ it gives $Z(1)^2=m(1)^2$, and \eqref{normal} fixes the positive sign. Any nonzero root in the closed right half-plane would contradict Lemma \ref{dom}. Removing the possible power of $q$ and factoring as in Theorem \ref{stability} gives positive coefficients on the remaining interval, since the value at $1$ fixes a positive scalar.
+\end{proof}
+
+For the red example the normalizer is $q(2+3q)$, as direct substitution in the first row confirms. The distinction between $Z$ and $m$ is essential here.
+
+\section{Proof record and scope}
+The accompanying \code{check\_mirror.py} reproduces the incompatible rows by exact integer polynomial arithmetic. The proof for unrestricted paths is the induction above. The Lean reconstruction \cite{project} supplies formal statements for the counterexample, the corrected branch theorem and both uniqueness and positivity, with actual polynomial realizations as inputs. The intermediate squared recurrence also explains the triple $(1,2x^2+6x+5,x+2)$ used in the related \href{https://github.com/51mns/Local-TP2}{Local TP2 project}, up to permutation. Coefficient minors require additional arguments.
+
+\paragraph{Provenance.}
+This note presents the AIMath Project reconstruction \cite{project}. AI tools assisted research, proof formalization, checking and writing. Research direction by \href{https://github.com/51mns/Mirror-Markov/blob/02a2ebd03f13b8d5e8473cfdd7da96251bd90a5f/README.md}{Nashimiruku}. This preprint has not received external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{B} L. Bittmann, P. Jouteur, E. Kantarc{\i} O\u{g}uz, M. Molander and E. Y{\i}ld{\i}r{\i}m.
+\href{https://arxiv.org/abs/2602.14802v1}{A mirror deformation of Markov numbers}.
+arXiv:2602.14802v1, 2026.
+\bibitem{F} F. Bergeron.
+\href{https://arxiv.org/abs/2608.30979v1}{A $(q,t)$-overview of $q$-analogs}.
+arXiv:2608.30979v1, 2026.
+\bibitem{project} AIMath Project.
+\href{https://github.com/51mns/Mirror-Markov/tree/02a2ebd03f13b8d5e8473cfdd7da96251bd90a5f}{Mirror Markov, Lean reconstruction of Sections 6.1--6.3}.
+Snapshot \code{02a2ebd}, 2026. The main entry point is \code{MirrorMarkovFull.lean}.
+\end{thebibliography}
+\end{document}

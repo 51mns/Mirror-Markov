@@ -4,6 +4,12 @@
 
 Lean verified · Formal proof release · [Release v0.2.0](https://github.com/51mns/Mirror-Markov/releases/tag/v0.2.0) · [日本語](README.ja.md)
 
+## English preprint
+
+[Read the PDF](paper/mirror.pdf) · [LaTeX](paper/mirror.tex) · [Red-branch check and build instructions](paper/README.md)
+
+The note derives stability and coefficient positivity, recovers a vertex from its center and corrects the fixed-branch sign in version 1. The two counterexample rows can be checked with integer polynomial arithmetic.
+
 ## Mathematical statement
 
 Research and direction: なしみるく. AI-assisted reconstruction. Not peer reviewed.
